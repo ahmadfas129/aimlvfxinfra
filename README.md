@@ -1,3 +1,85 @@
+# AIMLVFXInfra
+
+Enterprise AI cloud infrastructure and GPU computing platform inspired by modern GPU cloud operations.
+
+## Stack
+
+- Next.js 15 App Router
+- TypeScript
+- Tailwind CSS
+- Prisma ORM + SQLite
+- NextAuth credentials auth
+- Stripe subscriptions
+- Framer Motion
+- Recharts
+- React Hook Form + Zod
+
+## Setup
+
+```bash
+npm install
+npm run prisma:generate
+npm run prisma:migrate -- --name init
+npm run prisma:seed
+npm run dev
+```
+
+## Scripts
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+npm run prisma:generate
+npm run prisma:migrate
+npm run prisma:seed
+```
+
+## Environment
+
+Copy `.env.example` to `.env` and set the Stripe, Auth, and SMTP variables.
+
+Seeded admin credentials:
+
+- Email: `admin@aimlvfxinfra.com`
+- Password: `@Abc123456`
+
+## Stripe
+
+- Checkout sessions: `/api/stripe/checkout`
+- Billing portal: `/api/stripe/portal`
+- Webhook endpoint: `/api/stripe/webhook`
+- Success page: `/billing/success`
+- Cancel page: `/billing/cancel`
+
+## Deployment
+
+### Vercel
+
+1. Set the environment variables in the Vercel project settings.
+2. Deploy the repository.
+
+### Docker
+
+```bash
+docker compose up --build
+```
+
+### Ubuntu VPS with PM2
+
+```bash
+npm install -g pm2
+npm run build
+pm2 start ecosystem.config.js
+pm2 save
+pm2 startup
+```
+
+## Notes
+
+- SQLite is configured for local and lightweight production deployments.
+- Prisma seed populates the admin account, plans, clusters, jobs, metrics, and notifications.
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
